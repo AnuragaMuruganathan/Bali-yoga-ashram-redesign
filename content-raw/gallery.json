@@ -1,0 +1,332 @@
+{
+ "url": "https://www.baliyogaashram.com/gallery.php",
+ "title": "Gallery - Bali Yoga Ashram",
+ "description": "",
+ "youtube": [
+  "y6Ss24WSs6U",
+  "NACPRKNmSK4",
+  "Ow-XYuAq7AI",
+  "7A05OfrZPXM",
+  "IOOwl9GFFQ0",
+  "6VUTMQ9k_sE"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Hurry! Only Few Seats Left for November 2026"
+  },
+  {
+   "t": "p",
+   "text": "Gallery"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "li",
+   "text": "»"
+  },
+  {
+   "t": "li",
+   "text": "Gallery"
+  },
+  {
+   "t": "h1",
+   "text": "Our Gallery"
+  },
+  {
+   "t": "h3",
+   "text": "Activities"
+  },
+  {
+   "t": "img",
+   "src": "/images/lotus.svg",
+   "alt": "lotus"
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-001.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-002.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-003.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-004.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-005.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-006.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-007.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-008.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-009.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-010.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-011.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-012.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-013.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-014.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-015.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-016.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/2025/gallery-017.jpg",
+   "alt": ""
+  },
+  {
+   "t": "h3",
+   "text": "Location"
+  },
+  {
+   "t": "img",
+   "src": "/images/map-pin.svg",
+   "alt": "map"
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-001.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-002.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-003.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-004.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-005.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-006.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-007.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-008.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-010.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-011.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-012.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-013.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-014.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "/images/gallery/g-015.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -2.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -3.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -4.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -5.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -6.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -7.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -8.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery -9.jpg",
+   "alt": ""
+  },
+  {
+   "t": "img",
+   "src": "assets/gallery/gallery-10.jpg",
+   "alt": ""
+  },
+  {
+   "t": "h3",
+   "text": "Video Testimonial of Our Students"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/y6Ss24WSs6U/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/NACPRKNmSK4/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/Ow-XYuAq7AI/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/7A05OfrZPXM/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/IOOwl9GFFQ0/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/y6Ss24WSs6U/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/NACPRKNmSK4/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/Ow-XYuAq7AI/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/7A05OfrZPXM/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "img",
+   "src": "https://i3.ytimg.com/vi/IOOwl9GFFQ0/maxresdefault.jpg",
+   "alt": "Video poster #1"
+  },
+  {
+   "t": "p",
+   "text": "Yoga Alliance Rating"
+  },
+  {
+   "t": "p",
+   "text": "5 Stars Google Rating"
+  },
+  {
+   "t": "p",
+   "text": "Years of Experience"
+  },
+  {
+   "t": "p",
+   "text": "Successful Graduates"
+  },
+  {
+   "t": "img",
+   "src": "/images/popups/bg-popup-02.svg",
+   "alt": ""
+  }
+ ]
+}

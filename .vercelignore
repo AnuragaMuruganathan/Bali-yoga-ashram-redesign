@@ -1,0 +1,7 @@
+# Not needed to build or serve the site — keeps the Vercel upload small.
+content-raw
+scripts
+audit
+.optimize-preview
+*.tsbuildinfo
+README.md

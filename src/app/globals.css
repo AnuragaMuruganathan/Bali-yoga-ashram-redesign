@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Brand — sampled from the logo SVG */
+  --color-navy: #073b51;
+  --color-navy-deep: #052c3d;
+  --color-navy-ink: #031f2b;
+  --color-saffron: #ea7d1a;
+  --color-saffron-deep: #c9630c;
+  --color-apricot: #f8b886;
+  --color-peach: #fce1cf;
+  --color-peach-soft: #fdf0e6;
+  --color-leaf: #64b44d;
+  --color-leaf-deep: #3f7f2e;
+  --color-pistachio: #b6d599;
+  --color-sage: #e2eed9;
+  --color-teal: #59a7b1;
+  --color-teal-deep: #2f7c86;
+  --color-aqua: #a4d7d5;
+  --color-mist: #d5ebea;
+  --color-cream: #fbf8f3;
+  --color-ink-muted: #4a6573;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+  --font-display: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-petal: 2.5rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes heroZoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  color-scheme: light;
+  --header-h: 76px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  /* Caps only for the top two levels; smaller headings read faster in sentence case. */
+  h1, h2 { text-transform: uppercase; }
+  h3, h4 { font-weight: 500; line-height: 1.12; }
+
+  /* Small caps labels, eyebrows and tags stay in the display face. */
+  .uppercase { font-family: var(--font-display); }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-saffron); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  /* Petal shape from the logo: two soft corners, two crisp ones. */
+  .petal { border-radius: var(--radius-petal) 0.375rem var(--radius-petal) 0.375rem; }
+  .petal-r { border-radius: 0.375rem var(--radius-petal) 0.375rem var(--radius-petal); }
+
+  .container-x { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-x { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 2.5rem; } }
+
+  .section-y { padding-block: 3.5rem; }
+  @media (min-width: 768px) { .section-y { padding-block: 5rem; } }
+
+  .h-display { font-family: var(--font-display); font-size: clamp(2.75rem, 8vw, 7.5rem); font-weight: 700; line-height: 0.92; text-transform: uppercase; }
+  .h-section { font-family: var(--font-display); font-size: clamp(2.1rem, 4.6vw, 4rem); font-weight: 600; line-height: 0.98; text-transform: uppercase; }
+  .h-card { font-family: var(--font-display); font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.05; }
+  .lead { font-size: clamp(1.1rem, 1.4vw, 1.3rem); font-weight: 400; line-height: 1.55; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding: 0.75rem 1.6rem;
+    font-family: var(--font-display); font-weight: 500; letter-spacing: 0.03em; font-size: 1.05rem;
+    border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background-color .25s var(--ease-out-soft), color .25s var(--ease-out-soft), transform .25s var(--ease-out-soft), box-shadow .25s var(--ease-out-soft);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-saffron); color: #fff; box-shadow: 0 10px 30px -12px rgb(234 125 26 / .7); }
+  .btn-primary:hover { background: var(--color-saffron-deep); }
+  .btn-dark { background: var(--color-navy); color: #fff; }
+  .btn-dark:hover { background: var(--color-navy-ink); }
+  .btn-outline { border: 1px solid rgb(7 59 81 / .35); color: var(--color-navy); }
+  .btn-outline:hover { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+  .btn-ghost-light { border: 1px solid rgb(255 255 255 / .6); color: #fff; }
+  .btn-ghost-light:hover { background: #fff; color: var(--color-navy); }
+
+  .rich p { margin-bottom: 1rem; }
+  .rich h2, .rich h3 { margin: 2rem 0 0.75rem; font-size: 1.75rem; }
+  .rich ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+  .rich ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: 1rem; }
+  .rich a { color: var(--color-saffron-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .rich img { border-radius: 1rem; margin: 1.5rem 0; height: auto; }
+  .rich strong { font-weight: 500; }
+  .rich blockquote { border-left: 3px solid var(--color-saffron); padding-left: 1rem; font-style: italic; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

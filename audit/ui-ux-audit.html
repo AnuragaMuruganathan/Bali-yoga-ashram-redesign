@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bali Yoga Ashram UI/UX Audit</title>
+<style>
+:root{
+  --bg:#fbf8f3; --surface:#ffffff; --ink:#0f2a36; --muted:#55707d; --line:#e6e0d6;
+  --navy:#073b51; --accent:#c9630c;
+  --high:#b42318; --high-bg:#fde8e6; --med:#9a5b00; --med-bg:#fff1d6; --low:#1f6f78; --low-bg:#e1f2f3;
+  --done:#2f6b22; --done-bg:#e3f1dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e171c; --surface:#152229; --ink:#e7eef1; --muted:#9bb0ba; --line:#26353d;
+    --navy:#7fc3d6; --accent:#f0a05a;
+    --high:#ff8a80; --high-bg:#3a1714; --med:#ffc46b; --med-bg:#3a2a0d; --low:#7fd3db; --low-bg:#0f3036;
+    --done:#9fd68b; --done-bg:#1b3215;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e171c; --surface:#152229; --ink:#e7eef1; --muted:#9bb0ba; --line:#26353d;
+  --navy:#7fc3d6; --accent:#f0a05a;
+  --high:#ff8a80; --high-bg:#3a1714; --med:#ffc46b; --med-bg:#3a2a0d; --low:#7fd3db; --low-bg:#0f3036;
+  --done:#9fd68b; --done-bg:#1b3215;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:68rem;margin:0 auto;padding:0 16px}
+header.top{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.5rem;line-height:1.2;margin:56px 0 6px}
+h3{font-size:1.05rem;margin:0}
+p{margin:0 0 12px}
+.sub{color:var(--muted);max-width:46rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.9rem;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:12px;margin:28px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+nav.toc a,.chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;background:var(--surface)}
+nav.toc a:hover{border-color:var(--accent)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters span{color:var(--muted);font-size:.85rem;margin-right:4px}
+.chip{cursor:pointer;font:inherit;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.section-note{color:var(--muted);margin-bottom:16px}
+.issue{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0;display:grid;gap:6px}
+.issue .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sev{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.sev.high{color:var(--high);background:var(--high-bg)}
+.sev.med{color:var(--med);background:var(--med-bg)}
+.sev.low{color:var(--low);background:var(--low-bg)}
+.sev.done{color:var(--done);background:var(--done-bg)}
+.where{color:var(--muted);font-size:.85rem}
+.fix{border-left:3px solid var(--accent);padding-left:10px;font-size:.95rem}
+.fix b{color:var(--accent)}
+code{font:.85em ui-monospace,SFMono-Regular,Consolas,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+figure{margin:14px 0 4px}
+figure img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:12px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.priority li{margin:6px 0}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:64px;padding:24px 0 48px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Bali Yoga Ashram: UI/UX Audit</h1>
+  <p class="sub">A full visual and usability review of the rebuilt Next.js site. Every route was opened in a real browser with <code>agent-browser</code> at desktop (1440×900) and mobile (390×844) size, scrolled so all reveal animations fired, and captured full-page. Each page was also checked automatically for horizontal overflow, upscaled images, small text, tap targets and heading order.</p>
+  <div class="meta"><span>Audited 18 Oct 2026</span><span>18 routes + 82 blog posts</span><span>Local build: Next.js 15.5</span></div>
+  <div class="stats">
+    <div class="stat"><b id="c-high">0</b><span>High</span></div>
+    <div class="stat"><b id="c-med">0</b><span>Medium</span></div>
+    <div class="stat"><b id="c-low">0</b><span>Low</span></div>
+    <div class="stat"><b>28.3 → 17.5 MB</b><span>public/ after optimisation (dry run)</span></div>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#status">Fix status</a><a href="#priority">Fix first</a><a href="#global">Site-wide</a><a href="#home">Home</a><a href="#courses">Course pages</a>
+    <a href="#about">About &amp; teachers</a><a href="#retreats">Retreats &amp; Ayurveda</a><a href="#gallery">Gallery &amp; blog</a>
+    <a href="#forms">Contact, payment, 404</a><a href="#images">Image inventory</a><a href="#perf">Storage &amp; performance</a>
+  </nav>
+</header>
+
+<div class="filters" role="group" aria-label="Filter by severity">
+  <span>Show:</span>
+  <button class="chip" data-f="all" aria-pressed="true">All</button>
+  <button class="chip" data-f="high" aria-pressed="false">High</button>
+  <button class="chip" data-f="med" aria-pressed="false">Medium</button>
+  <button class="chip" data-f="low" aria-pressed="false">Low</button>
+</div>
+
+<!-- ───────── Status ───────── -->
+<h2 id="status">Fix status</h2>
+<p class="section-note">Updated after the fix pass on 18 Oct 2026. The production build passes and lint is clean. The pages were re-checked in the browser at both sizes.</p>
+<div class="issue" data-sev="done">
+  <div class="head"><span class="sev done">Fixed</span><h3>Done in code</h3></div>
+  <ul>
+    <li><b>Blurry images:</b> <code>sizes</code> now accounts for cropping on heroes, the hero slider, CTA bands, About tiles, gallery, stay tabs and retreat cards. Mobile heroes went from 6.9× to 3.5× soft at 1× density (about 1.7× on real phones), and the About tiles from 2.7× to 1.7×.</li>
+    <li><b>Thumbnail heroes replaced</b> with sharp 1200–1600 px photos: FAQ, Ayurveda, retreats listing, 7-day hero, 404 and Teachers hero.</li>
+    <li><b>Typography:</b> Source Sans 3 for body text, Oswald for headings, numbers and labels. H3/H4 and buttons are now sentence case, and all labels are at least 13 px.</li>
+    <li><b>Mobile:</b> the WhatsApp button stays hidden until the visitor passes the hero; the facts strip has a gap; the top bar is shorter; course cards swipe sideways.</li>
+    <li><b>Home:</b> 4 surfaces instead of 6; testimonials moved off navy and use distinct video frames; a portrait Yin photo; number chips on the activity cards; matching combo price boxes; duplicate "$200", "5 Days" and "20+" removed; the comfort list cut to 6 points; the "Accommodation block" label fixed.</li>
+    <li><b>Course pages:</b> overview rebalanced (sticky left column, photo under the grid); the 7th syllabus card spans the row; schedule labels shown once per run; dates table shows 6 rows with "Show all"; a note when batch fees differ; a per-course CTA photo.</li>
+    <li><b>Retreats and Ayurveda:</b> no Day 1 highlight; Ayurveda prices in their own block; swimwear images replaced as heroes, cards and CTAs; the listing has its own hero.</li>
+    <li><b>Gallery:</b> toilet, bathroom, jacuzzi and cocktail photos removed; filter tabs added (All / Training &amp; ceremonies / Campus &amp; rooms).</li>
+    <li><b>Blog:</b> loads 12 posts at a time (mobile page 36,240 → 7,576 px).</li>
+    <li><b>Other:</b> teacher bios always visible (they were hover-only on desktop, which is why the audit thought they were missing); a hidden H2 on Teachers; payment card gap and duplicate copy fixed; contact headings aligned and a placeholder behind the map; Payment removed from the top nav; naming unified to "YTT"; "5.0" rating everywhere; footer watermark smaller; petal corners consistent.</li>
+    <li><b>Storage:</b> <code>public/</code> 28.3 → 17.5 MB (249 → 183 files). Originals backed up in <code>D:\AAA\_backups\baliyogaashram-2026-10-18\</code>.</li>
+  </ul>
+</div>
+<div class="issue" data-sev="ready">
+  <div class="head"><span class="sev med">Needs the school</span><h3>Content only the school can supply</h3></div>
+  <ul>
+    <li><b>Retreat prices:</b> a 5-day private room at $849 against "from $999", and a 7-day room at $1249 against $1499. Confirm the real figures in <code>src/data/retreats.ts</code>.</li>
+    <li><b>"In Bali since 2016"</b> replaced the duplicate "20+ years" tile. It's based on the footer copyright date, so please confirm it.</li>
+    <li><b>Larger originals</b> for the activity photos, retreat cards, course banners (<code>page-*hr.jpg</code>, a very thin 1600×425) and teacher portraits (500 px).</li>
+    <li><b>Real photos of the ashram's treatment room</b> to replace the stock spa images (massage cards and the Ayurveda overview).</li>
+    <li><b>Testimonial captions</b> (student name, country, course) for the video tiles.</li>
+    <li><b>Daily timetable times</b> for the course schedules. The source site only lists periods such as "Early morning".</li>
+  </ul>
+</div>
+
+<!-- ───────── Priority ───────── -->
+<h2 id="priority">Fix these first</h2>
+<p class="section-note">These ten changes do most of the work. Most of them are about photos and content rather than code.</p>
+<ol class="priority">
+  <li><b>Fix the blurry images. There are two causes.</b> (a) A code bug: the <code>sizes</code> hints ignore <code>object-cover</code> cropping, so wide photos in tall boxes (heroes on mobile, About tiles, gallery, cards) are served 2–5× too small. This is fixable now, with no new photos. (b) About ten source files really are thumbnails (500 px or smaller) used as heroes or large cards. Those need replacing.</li>
+  <li><b>Give body text a readable font.</b> Every paragraph is set in Oswald Light, a condensed display face. Keep Oswald for headings and pair it with a humanist sans for body copy.</li>
+  <li><b>Fix the price contradictions.</b> On the 5-day retreat, "From $999" sits next to a private room at $849. Course prices change between 2026 and 2027 dates without any note.</li>
+  <li><b>Paginate the blog.</b> All 82 posts render on one page: 14,400 px tall on desktop, 36,200 px on mobile.</li>
+  <li><b>Stop the floating WhatsApp button covering content on mobile.</b> It covers hero stats and section headings.</li>
+  <li><b>Fix the mobile facts strip on course pages.</b> "Yoga Alliance RYT-200" runs straight into "$1899".</li>
+  <li><b>Remove unsuitable images:</b> the toilet and cocktail photos in the gallery, the awkward Yin Yoga crop, and the stock spa shots.</li>
+  <li><b>Make the testimonial videos tell apart.</b> All five thumbnails are the same "TESTIMONIAL" title card.</li>
+  <li><b>Calm the page rhythm.</b> The home page changes background colour 12 times, and three navy blocks pile up at the bottom of every page.</li>
+  <li><b>Run the image optimiser</b> (<code>scripts/optimize-images.mjs</code>). It makes <code>public/</code> 38% smaller and is ready, but waiting for your OK.</li>
+</ol>
+
+<!-- ───────── Global ───────── -->
+<h2 id="global">Site-wide</h2>
+<p class="section-note">Problems that repeat on every page. Fixing each one once fixes it everywhere.</p>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>Images served too small for their boxes (code bug)</h3></div>
+  <div class="where"><code>PageHero</code>, <code>HeroSlider</code>, <code>ParallaxImage</code> (About and home intro), <code>Gallery</code>, <code>TeacherGrid</code>, <code>CourseCard</code>, <code>StayTabs</code></div>
+  <p><code>next/image</code> chooses a file size from the <code>sizes</code> hint, which describes width only. When a landscape photo fills a tall box with <code>object-cover</code>, the box needs a much wider file than its width suggests. For example, the About tiles say <code>25vw</code> (about 360 px), but a 16:9 photo in a 310×537 box needs about 955 px. The source <code>about-bali-yoga-school-02.jpg</code> is 1200 px wide and would be sharp, but a 359 px version is served and stretched 2.7×. Every <code>100vw</code> hero on mobile has the same problem: a 390×710 box gets a 390 px-wide file, about 4–7× too small.</p>
+  <div class="fix"><b>Fix:</b> make <code>sizes</code> account for the crop. Heroes: <code>(max-width:767px) 200vw, 100vw</code>. About and home-intro portrait tiles: <code>(min-width:1024px) 40vw, 100vw</code>. Gallery and teacher tiles: one step larger than now. No new photos are needed.</div>
+</div>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>About ten source photos are thumbnails</h3></div>
+  <div class="where">404, FAQ hero, Ayurveda hero and CTA, "Beyond the mat", retreat cards</div>
+  <p>These files were scraped at thumbnail size and are shown much larger: <code>rice-terrace-tegalalang.jpg</code> (200×200, 404 background, 7.2×); <code>faq.jpg</code> (500×375, full-width hero, 3.1×); <code>body83…jpg</code> (500×353, CTA background, 2.9×); <code>ayurveda-massage.jpg</code> (600×350, hero, 2.6×); the six activity photos (500×333, 1.6×); and the retreat cards (500×315, 1.7×). The course banners <code>page-*hr.jpg</code> are 1600×425. That's wide enough, but the shape is too thin for an 850 px-tall hero (2.0×). The full list is in the <a href="#images">image inventory</a>.</p>
+  <div class="fix"><b>Fix:</b> ask the school for originals (2000 px or more for heroes, 1000 px for cards). Until then, choose heroes from the files that are big enough (<code>yoga-retreat-in-bali-001.jpg</code> 1200×800, gallery images 1200×800).</div>
+</div>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>Long-form text set in a condensed display font at light weight</h3></div>
+  <div class="where"><code>globals.css</code>: <code>body { font-family: Oswald; font-weight: 300 }</code></div>
+  <p>Oswald is a narrow headline face. At weight 300 and 15–17 px it is tiring to read across FAQ answers, course descriptions and especially blog articles. Because headings use the same family, there is little contrast between headings and body text.</p>
+  <div class="fix"><b>Fix:</b> keep Oswald (500–700) for headings, numbers and labels. Load a body face such as Source Sans 3, Nunito Sans or Inter at 400, 17 px, line-height 1.6, and lines no wider than about 70 characters in articles.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Uppercase on almost everything</h3></div>
+  <div class="where">Headings, nav, buttons, card titles, labels, tags</div>
+  <p>H1–H4 are all forced to uppercase in <code>globals.css</code>, and so are buttons and labels. When everything is capitalised, nothing stands out, and uppercase words are slower to scan.</p>
+  <div class="fix"><b>Fix:</b> keep caps for H1/H2 and small eyebrow labels. Use sentence case for H3, card titles, FAQ questions and buttons.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Too many background colours, with a heavy dark tail on every page</h3></div>
+  <div class="where">Home (12 section colours), every inner page</div>
+  <p>The home page moves through sage, cream, navy, peach, saffron, cream, mist, cream, sage, navy, navy (CTA) and navy (footer). It reads as a patchwork rather than a calm, spacious brand. On most pages the last section, the CTA band and the footer are all navy, so they merge into one long dark block.</p>
+  <div class="fix"><b>Fix:</b> use three surfaces (cream, one light tint, navy) and alternate them. Keep saffron for buttons and prices only. When the section before the CTA is navy, switch the CTA to a light version.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>The same photos and CTA repeat across the site</h3></div>
+  <div class="where">CtaBand on ~12 pages; certificate group photo on Home, About, 200 hr, CTA</div>
+  <p>Almost every page ends with the same band: same group-with-certificates photo, same line "Limited seats in every batch. Reserve yours today." Similar certificate photos also appear in the home intro, the About hero and the 200 hr overview. Visitors who browse several pages see the same picture again and again.</p>
+  <div class="fix"><b>Fix:</b> give each page's CTA its own image and copy (the <code>CtaBand</code> already accepts <code>image</code>, <code>title</code> and <code>text</code> props). Keep a photo log so no image is used as a hero twice.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Floating WhatsApp button covers content on mobile</h3></div>
+  <div class="where"><code>WhatsAppFloat.tsx</code>, all pages at 390 px</div>
+  <figure><img src="img/mobile-stats.jpg" alt="Mobile home hero stats with the WhatsApp button covering the 20+ years stat" loading="lazy" width="390" height="200"><figcaption>Home on mobile: the button sits on top of the "20+ years" stat. (The black "N" is the Next.js dev indicator and does not appear in production.)</figcaption></figure>
+  <div class="fix"><b>Fix:</b> use 48 px instead of 56 px, offset by <code>env(safe-area-inset-bottom)</code>, and add bottom padding to the footer so the last links aren't covered. Optionally hide it until the visitor scrolls past the hero.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Inconsistent names for the same thing</h3></div>
+  <div class="where">Nav, breadcrumbs, footer, cards, alumni strip</div>
+  <p>The nav says "Yoga courses", breadcrumbs and footer say "Teacher training", cards say "YTT", the footer links say "TTC" and the alumni strip says "YTTC". Ratings vary too: "5/5 Google rating" in the hero, "5.0 · 325+ Google reviews" further down. "20+ years" appears twice on the home page (stats bar and intro tile).</p>
+  <div class="fix"><b>Fix:</b> pick "Yoga Teacher Training (YTT)" and use it everywhere. Use one rating format. Drop the duplicate 20+ tile, or show a different fact there.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Top bar truncates on mobile</h3></div>
+  <div class="where"><code>TopBar.tsx</code></div>
+  <p>"Hurry! Only few seats left for November 2026" gets cut off on phones, which hides the "Apply now" link. The wording is also ungrammatical ("Only <i>a</i> few"), and the pulsing dot animates forever.</p>
+  <div class="fix"><b>Fix:</b> on small screens, show a short version ("Nov 2026: few seats left · Apply"). Fix the wording. Pulse the dot a few times, then stop.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>12 px uppercase labels</h3></div>
+  <div class="where">"Duration / From / Double room / room tags / stat labels"</div>
+  <p>The automated check found 12 px labels on every course and retreat page and on the home page. With wide letter-spacing and 60% opacity on navy, they are hard to read.</p>
+  <div class="fix"><b>Fix:</b> make the smallest label 13–14 px, and use at least 70% opacity on dark backgrounds.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Alternating "petal" corners make neighbouring cards look mismatched</h3></div>
+  <div class="where">Retreat cards, combo images, retreat listing</div>
+  <p>Cards placed side by side alternate between <code>.petal</code> and <code>.petal-r</code>, so their rounded corners point in opposite directions. It looks like a mistake rather than a motif.</p>
+  <div class="fix"><b>Fix:</b> use one petal direction per row, and save the alternate for single, isolated images.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>"Payment" in the main navigation</h3></div>
+  <div class="where"><code>Header.tsx</code> nav (8 items + Book now)</div>
+  <p>Payment is a step in booking, not somewhere visitors browse to. It takes space in an already full nav.</p>
+  <div class="fix"><b>Fix:</b> remove it from the top nav. Link to it from the footer, the dates tables and the booking confirmation.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Footer: unbalanced columns and a large watermark</h3></div>
+  <div class="where"><code>Footer.tsx</code></div>
+  <p>"Retreats" has 3 links and "Explore" has 7, so the middle of the footer is ragged. The faint "BALI YOGA ASHRAM" watermark adds about 150 px of empty space and is clipped on mobile.</p>
+  <div class="fix"><b>Fix:</b> merge Retreats into the Teacher training column as a second group, or rebalance the columns. Shrink the watermark or remove it.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Content stays hidden until the animation JavaScript runs</h3></div>
+  <div class="where"><code>Reveal</code>, <code>ParallaxImage</code>; three motion libraries</div>
+  <p>Sections render with <code>opacity:0</code> and appear only when framer-motion runs. On a slow phone, visitors see blank bands. The site loads framer-motion, GSAP and Lenis together, and the home page's first-load JS is 231 kB.</p>
+  <div class="fix"><b>Fix:</b> start reveals from a visible state, or use a CSS-only fade. Consider removing Lenis (smooth scroll), which also fights the native scroll on phones.</div>
+</div>
+
+<!-- ───────── Home ───────── -->
+<h2 id="home">Home page</h2>
+<p class="section-note">10,663 px tall on desktop and 11,782 px on mobile, with 14 sections.</p>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>"Beyond the mat" cards: blurry photos, an awkward crop, numbers over faces</h3></div>
+  <div class="where">Home, pinned horizontal scroller</div>
+  <figure><img src="img/activities.jpg" alt="Activity cards Nature walk, Yin yoga and Waterfall visit with soft images" loading="lazy" width="960" height="387"><figcaption>The sources are only 500×333 px and display at 416×540; with the <code>sizes</code> bug, about 2.5× upscaled. The Yin Yoga card is cropped on a student's backside.</figcaption></figure>
+  <p>The "01–06" numbers, at 30% white, sit on busy photos and run into the subjects (the "03" overlaps the Kirtan speaker).</p>
+  <div class="fix"><b>Fix:</b> use larger photos in portrait format, with a different Yin shot (a full-body pose or class view). Move the numbers to a solid strip or drop them.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Photo label doesn't match the photo</h3></div>
+  <div class="where">Home → "Your haven of comfort" → Rooms tab</div>
+  <figure><img src="img/rooms-tab.jpg" alt="Rooms tab where the largest tile shows a building exterior labelled Shared deluxe room" loading="lazy" width="850" height="660"><figcaption>The biggest tile is an outside view of a building, but it's labelled "Shared deluxe room".</figcaption></figure>
+  <div class="fix"><b>Fix:</b> lead with an actual room interior, or label the tile "Accommodation block".</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Comfort section is crowded</h3></div>
+  <div class="where">Home → "Your haven of comfort", left column</div>
+  <p>A lead paragraph, a 12-item two-column checklist and four perk cards are stacked together. On mobile, the checklist items wrap to 2–3 lines in narrow columns ("24-hour filtered hot &amp; cold water").</p>
+  <div class="fix"><b>Fix:</b> keep the 6 strongest points in one column. Fold the perks into that list, or move them under the photos.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Testimonial videos can't be told apart</h3></div>
+  <div class="where">Home → "Stories from our students"</div>
+  <figure><img src="img/testimonials.jpg" alt="Five video thumbnails all showing the same TESTIMONIAL title card" loading="lazy" width="960" height="360"><figcaption>All five thumbnails show the same title card, and the play button covers the "M".</figcaption></figure>
+  <div class="fix"><b>Fix:</b> use a frame showing each student, with a caption of name, country and course. Put the play button bottom-left so it doesn't cover the face.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Course cards make the mobile page very long</h3></div>
+  <div class="where">Home → courses; every course page → "Explore other courses"</div>
+  <p>Four 4:5 cards stacked on mobile take about 1,900 px. The course pages stack five more. The rest of the page is pushed far down.</p>
+  <div class="fix"><b>Fix:</b> below 640 px, show the cards as a horizontal swipe row (the <code>HorizontalScroller</code> already does this for activities), or use a compact list layout.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Combo course: the single-room price looks like the recommended option</h3></div>
+  <div class="where">Home → 200 hr Yin + Vinyasa block</div>
+  <p>The more expensive single-room price sits in a solid saffron box, which reads as "best value". The "+" badge overlaps both photos. The staggered images don't line up with the bottom of the text column.</p>
+  <div class="fix"><b>Fix:</b> give both price boxes the same style (or highlight the cheaper one). Line the images up. Make the "+" smaller or remove it.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Repeated words on cards and strips</h3></div>
+  <div class="where">Home</div>
+  <p>The alumni strip shows "$200" and then "…$200 OFF". The retreat cards show a large "5 DAYS" and then "5 Days Yoga Retreat in Bali". The 100, 200 and 300 hr cards all have the same subtitle, "Ashtanga Vinyasa &amp; Vinyasa Flow" (which also says "Vinyasa" twice).</p>
+  <div class="fix"><b>Fix:</b> remove the duplicate number or title. Give each course card a distinguishing line ("Foundation", "First certification", "Advanced").</div>
+</div>
+
+<!-- ───────── Courses ───────── -->
+<h2 id="courses">Course pages (100, 200, 200 Yin+Vinyasa, 300, 500 hr)</h2>
+<p class="section-note">All five share one template, so each fix below applies to all five pages. Each page is about 7,800 px on desktop and 12,000 px on mobile.</p>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>Mobile facts strip: text collides</h3></div>
+  <div class="where"><code>PageHero</code> facts, 390 px</div>
+  <figure><img src="img/mobile-facts.jpg" alt="Mobile course hero facts where Yoga Alliance RYT-200 runs into $1899" loading="lazy" width="390" height="400"><figcaption>"Yoga Alliance RYT-200" runs into "$1899" with no gap. The WhatsApp button also covers the next heading.</figcaption></figure>
+  <div class="fix"><b>Fix:</b> add <code>gap-x-4</code> to the facts grid and let the certification value wrap, or shorten it to "RYT-200".</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Overview: the two columns don't balance</h3></div>
+  <div class="where">Course overview section</div>
+  <figure><img src="img/ytt-overview.jpg" alt="200 hour overview with a tall left column and shorter right feature grid leaving a gap" loading="lazy" width="960" height="600"><figcaption>The left column (copy, list and photo) runs about 200 px past the feature grid, which leaves an empty hole at the bottom right.</figcaption></figure>
+  <div class="fix"><b>Fix:</b> move the photo above the grid on the right, or let the grid stretch to the column's height. The feature-card body text is 13 px grey and also needs to be bigger.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>"What you will learn": one card left alone, and very long on mobile</h3></div>
+  <div class="where">Course syllabus grid</div>
+  <p>Seven modules in a three-column grid leave the seventh card alone on its row. On mobile, all seven open cards take about 2,000 px.</p>
+  <div class="fix"><b>Fix:</b> use 4 + 3 or 2 columns, or make the 7th card full width. On mobile, use an accordion.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Daily schedule uses vague, repeated labels</h3></div>
+  <div class="where">"A day at the ashram"</div>
+  <p>"Early morning" appears 3 times and "Late morning" 4 times. The retreat pages show real times ("06:00 – 08:00 AM"), so the course pages look less precise by comparison.</p>
+  <div class="fix"><b>Fix:</b> show clock times, matching the retreat pages.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Prices repeated and inconsistent</h3></div>
+  <div class="where">Facts strip, inclusion cards, dates table</div>
+  <p>The price appears three times on each page. The 200 hr page says "From $1899", but most dates in the table cost $1999 (2027 batches), and nothing explains the difference.</p>
+  <div class="fix"><b>Fix:</b> show the price once in the hero and once in the dates table, with a note such as "2027 batches: $1999".</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Dates table: 12 rows, a big empty gap, tiny status pills</h3></div>
+  <div class="where">"Upcoming dates &amp; fees"</div>
+  <p>On desktop there's a wide empty gap between "Status" and "Book". The status pills use about 10 px text.</p>
+  <div class="fix"><b>Fix:</b> show the next 6 dates with a "Show all dates" button. Tighten the column widths and make the pills 12–13 px.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>"Not included" card is mostly empty</h3></div>
+  <div class="where">"All inclusive" block</div>
+  <p>The two cards are forced to the same height, but "Not included" has 5 lines against 10. Half the navy card is empty.</p>
+  <div class="fix"><b>Fix:</b> remove the forced equal height, or stack the cards vertically.</div>
+</div>
+
+<!-- ───────── About ───────── -->
+<h2 id="about">About &amp; Teachers</h2>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>"From Rishikesh to Bali": pixelated photos and unreadable certificates</h3></div>
+  <div class="where">/about</div>
+  <figure><img src="img/about-blurry.jpg" alt="About section with pixelated photos and tiny certificate thumbnails" loading="lazy" width="960" height="373"><figcaption>The sources are 1200×675 and would be sharp, but <code>sizes="25vw"</code> causes a 359 px version to be served and stretched 2.7× into the tall boxes. The certificates are 75 px wide and can't be read or opened.</figcaption></figure>
+  <p>The text side is sparse: three one-line points in small type, ending halfway down next to large images.</p>
+  <div class="fix"><b>Fix:</b> change <code>sizes</code> in <code>about/page.tsx:47</code> to <code>(min-width:1024px) 40vw, 100vw</code>. Make the certificates open in the existing lightbox. Add a short paragraph of the school's story to balance the images.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Teachers page has no information about the teachers</h3></div>
+  <div class="where">/teachers</div>
+  <p>Each card shows only a name and a specialty. There's no bio, years of experience or certifications, and all six photos use the same namaste pose. The hero is a tourist group photo, not the teachers. Visitors choosing a 200 hr course care a lot about who teaches it.</p>
+  <div class="fix"><b>Fix:</b> add 2–3 lines per teacher (background, years, RYT level). Make each card open a full bio. Use a teaching-in-action photo for the hero.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Heading order skips a level</h3></div>
+  <div class="where">/teachers</div>
+  <p>The page goes from H1 straight to H3 (teacher names), with no H2 in between. Screen-reader users lose the outline.</p>
+  <div class="fix"><b>Fix:</b> add a visually hidden H2 "Our teachers", or make the names H2.</div>
+</div>
+
+<!-- ───────── Retreats ───────── -->
+<h2 id="retreats">Retreats &amp; Ayurveda</h2>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>Price contradiction: a private room costs less than the "from" price</h3></div>
+  <div class="where">/yoga-retreats/5-days, /yoga-retreats/7-days (<code>src/data/retreats.ts</code>)</div>
+  <figure><img src="img/retreat-prices.jpg" alt="Choose your stay with Private Deluxe Room $849 and Private Villa $1099" loading="lazy" width="960" height="427"><figcaption>The 5-day hero says "From $999" (shared room), but the private deluxe room is listed at $849. On the 7-day page it's "from $1499" against $1249.</figcaption></figure>
+  <div class="fix"><b>Fix:</b> confirm the real prices with the school. If $849 is an add-on or a discount, label it that way. Otherwise the "from" price is wrong.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Stock spa imagery clashes with the real-life photos</h3></div>
+  <div class="where">Ayurveda hero, massage cards on retreat pages, Ayurveda overview</div>
+  <p>Rose petals, lotus flowers and a model with a daisy in her hair look like generic spa stock. The rest of the site uses real photos of the ashram, so these break the trust the real photos build.</p>
+  <div class="fix"><b>Fix:</b> use photos of the ashram's own treatment room and therapists. If none exist, use neutral close-ups (oils, herbs) instead of model shots.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Swimwear group photos as key images</h3></div>
+  <div class="where">7-day retreat card (Home and /yoga-retreats), retreat CTA background, waterfall card</div>
+  <p>Several hero and card images are groups in bikinis at a waterfall. For an ashram selling teacher training, this sends a mixed message, and in the CTA the heads are cropped off.</p>
+  <div class="fix"><b>Fix:</b> keep these in the gallery and the excursion day of the itinerary. For cards and CTAs, use a yoga, temple or landscape shot.</div>
+</div>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Ayurveda: price cards mixed into the treatments grid</h3></div>
+  <div class="where">/ayurveda-course</div>
+  <figure><img src="img/ayurveda-prices.jpg" alt="Ayurvedic treatments grid with $199 and $299 price cards placed among treatments" loading="lazy" width="960" height="493"><figcaption>The $199 and $299 cards sit inside the treatments grid as if they were treatments, and $299 ends up alone on a third row.</figcaption></figure>
+  <p>The rest of the page is the opposite: thin. "Daily rhythm" is a single row inside a large card, and "What you will learn" is one full-width orange block.</p>
+  <div class="fix"><b>Fix:</b> move the course price into its own two-option block (or the hero facts). Merge "Daily rhythm" into the overview.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Content repeated between the retreat listing and detail pages</h3></div>
+  <div class="where">/yoga-retreats and /yoga-retreats/5-days</div>
+  <p>Both pages use the same jungle-walk hero and the same six "Pocket-friendly / Flexible schedule…" feature cards word for word. In the "Your days in Bali" row, Day 1 is highlighted orange for no clear reason.</p>
+  <div class="fix"><b>Fix:</b> use a different hero on the listing page. Keep the feature grid on the listing page only. Remove the Day 1 highlight, or use it to mark "today / next start".</div>
+</div>
+
+<!-- ───────── Gallery / Blog ───────── -->
+<h2 id="gallery">Gallery &amp; Blog</h2>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Gallery: unsuitable photos and no grouping</h3></div>
+  <div class="where">/gallery</div>
+  <figure><img src="img/gallery-mix.jpg" alt="Gallery masonry including a toilet photo and a cocktail stock photo" loading="lazy" width="960" height="440"><figcaption>A toilet and bathtub, and a stock photo of cocktails, sit among the yoga photos.</figcaption></figure>
+  <p>All 40 images are in one masonry grid with no categories. The sources are 1200×800 and big enough, but the tall tiles are served a 359 px file (1.9× soft) because of the <code>sizes</code> bug.</p>
+  <div class="fix"><b>Fix:</b> remove the bathroom and drinks images. Add filter tabs (Training, Ceremonies, Campus, Rooms, Food, Excursions). Fix <code>sizes</code> in <code>Gallery.tsx</code>.</div>
+</div>
+
+<div class="issue" data-sev="high">
+  <div class="head"><span class="sev high">High</span><h3>Blog: 82 posts on one page</h3></div>
+  <div class="where">/blog</div>
+  <figure><img src="img/blog-hero.jpg" alt="Journal page featured post with baked-in thumbnail text cropped at the edges" loading="lazy" width="960" height="667"><figcaption>The page is 14,410 px tall on desktop and 36,240 px on mobile. The featured image has text baked into it, and that text is cropped ("HE RISE OF THE…").</figcaption></figure>
+  <div class="fix"><b>Fix:</b> show 12 posts per page with pagination or "Load more", plus topic filters (Training, Ayurveda, Practice, Bali). Avoid thumbnails with baked-in text: they're in mismatched fonts and get cropped. Render the title in HTML instead.</div>
+</div>
+
+<!-- ───────── Forms ───────── -->
+<h2 id="forms">Contact, Payment, 404</h2>
+
+<div class="issue" data-sev="med">
+  <div class="head"><span class="sev med">Medium</span><h3>Payment: the same amount three times, and an empty card</h3></div>
+  <div class="where">/payment</div>
+  <figure><img src="img/payment-card.jpg" alt="Payment page navy card with large empty space above the PayPal button" loading="lazy" width="960" height="347"><figcaption>"$270 = $250 + $20" is stated in the hero, the navy card and the PayPal panel. The navy card has a large empty gap above the button.</figcaption></figure>
+  <div class="fix"><b>Fix:</b> say it once, as a 3-step flow (1. Pay $270 deposit → 2. Send the receipt → 3. Pay the balance on arrival), with the button directly under the amount.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Contact: map block, headings and form labels</h3></div>
+  <div class="where">/contact</div>
+  <p>The Google Map lazy-loads into a 512 px navy block with no placeholder, so it's an empty band until it loads. "Reach us directly" and "Send an enquiry" are different sizes on different baselines. Form labels are 12 px grey uppercase.</p>
+  <div class="fix"><b>Fix:</b> show a static map image with an "Open in Google Maps" link, or a light placeholder. Make the two headings match. Use 14 px sentence-case labels.</div>
+</div>
+
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>404 background is a stretched thumbnail</h3></div>
+  <div class="where"><code>src/app/not-found.tsx</code></div>
+  <p><code>rice-terrace-tegalalang.jpg</code> is 200×200 px, shown full-screen, which is 7× upscaled or more.</p>
+  <div class="fix"><b>Fix:</b> use any 1200 px+ landscape, or a plain cream background with the logo mark.</div>
+</div>
+
+<!-- ───────── Image inventory ───────── -->
+<h2 id="images">Image inventory: the softest images</h2>
+<p class="section-note">"Source" is how much the original file is enlarged to cover its box on desktop. "Served" is what visitors actually get, after the <code>sizes</code> bug picks a smaller file. Anything above about 1.3× looks soft; above 2× looks blurry.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>File</th><th>Source size</th><th>Used as</th><th class="num">Source</th><th class="num">Served (desktop / mobile)</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><td><code>rice-terrace-tegalalang.jpg</code></td><td class="num">200×200</td><td>404 background</td><td class="num">7.2×</td><td class="num">9.6× / 6.3×</td><td>Thumbnail</td></tr>
+    <tr><td><code>faq.jpg</code></td><td class="num">500×375</td><td>FAQ hero, home FAQ image</td><td class="num">3.1×</td><td class="num">4.2× / 3.1×</td><td>Thumbnail</td></tr>
+    <tr><td><code>body83a8936184162348927c.jpg</code></td><td class="num">500×353</td><td>Ayurveda CTA background</td><td class="num">2.9×</td><td class="num">3.8× / 2.3×</td><td>Thumbnail</td></tr>
+    <tr><td><code>ayurveda-massage.jpg</code></td><td class="num">600×350</td><td>Ayurveda hero, retreat card</td><td class="num">2.6×</td><td class="num">3.5× / 3.4×</td><td>Thumbnail</td></tr>
+    <tr><td><code>page-100hr / 200hr / 300hr / 500hr.jpg</code></td><td class="num">1600×425</td><td>Course heroes</td><td class="num">2.0×</td><td class="num">2.6× / 6.9×</td><td>Thin banner shape + sizes</td></tr>
+    <tr><td><code>5-days / 7-days-yoga-retreat-in-bali.jpg</code></td><td class="num">500×315</td><td>Retreat cards</td><td class="num">1.7×</td><td class="num">2.3× / 2.3×</td><td>Thumbnail</td></tr>
+    <tr><td><code>sound-healing, acro-yoga, kirtan, nature-walk, yin-yoga, waterfall-excursion</code></td><td class="num">500×333</td><td>"Beyond the mat" cards</td><td class="num">1.6×</td><td class="num">2.5× / 2.6×</td><td>Thumbnail + sizes</td></tr>
+    <tr><td><code>yoga-retreat-in-bali-001/002.jpg</code></td><td class="num">1200×800</td><td>Retreat heroes, CTA</td><td class="num">1.3×</td><td class="num">1.7× / 3.3×</td><td>Mostly sizes</td></tr>
+    <tr><td><code>about-bali-yoga-school-02/03.jpg</code></td><td class="num">1200×675</td><td>About tiles, Teachers hero</td><td class="num">OK</td><td class="num">2.7× / 2.8×</td><td>sizes</td></tr>
+    <tr><td><code>bali-yoga-ashram-a-teacher-training-school.jpg</code></td><td class="num">1600×740</td><td>Home hero</td><td class="num">1.2×</td><td class="num">1.6× / 4.7×</td><td>sizes (mobile)</td></tr>
+    <tr><td><code>bali-yoga-ashram-in-indonesia-03.jpg</code></td><td class="num">1520×700</td><td>Contact hero</td><td class="num">1.2×</td><td class="num">1.6× / 4.0×</td><td>sizes (mobile)</td></tr>
+    <tr><td>Teacher portraits (6)</td><td class="num">500×500</td><td>Teacher cards (4:5)</td><td class="num">1.1×</td><td class="num">1.5× / 1.5×</td><td>Small source + sizes</td></tr>
+    <tr><td>Gallery images (≈40)</td><td class="num">1200×800</td><td>Masonry tiles</td><td class="num">OK</td><td class="num">1.3–1.9×</td><td>sizes</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="where">"Served" figures were measured in headless Chrome at 1× pixel density. High-density phones request about twice the width, which halves the mobile numbers, but the 404, FAQ, Ayurveda and activity images stay soft even then.</p>
+
+<!-- ───────── Performance ───────── -->
+<h2 id="perf">Storage &amp; performance for Vercel</h2>
+<p class="section-note"><code>public/</code> holds 249 files (28.3 MB): 216 JPG, 5 PNG and 28 SVG. Vercel uploads all of it on every deploy, and Image Optimization stores a separate variant for each width × format × quality.</p>
+
+<div class="issue" data-sev="done">
+  <div class="head"><span class="sev done">Done</span><h3>Fewer image variants generated and stored</h3></div>
+  <div class="where"><code>next.config.ts</code></div>
+  <p>WebP only (AVIF would double the stored and billed transformations for a small gain). 5 device widths instead of 8, and 4 small widths instead of 8. One allowed quality (75). 31-day cache TTL. Together these sharply reduce the cache entries each image can create.</p>
+</div>
+<div class="issue" data-sev="done">
+  <div class="head"><span class="sev done">Done</span><h3>Build-only folders excluded from the upload</h3></div>
+  <div class="where"><code>.vercelignore</code></div>
+  <p>Excludes <code>content-raw/</code> (scraped source text, never imported), <code>scripts/</code>, <code>audit/</code> and build caches.</p>
+</div>
+<div class="issue" data-sev="done">
+  <div class="head"><span class="sev done">Done</span><h3>Dead code and dependencies removed</h3></div>
+  <div class="where"><code>package.json</code>, <code>src/data/home.ts</code></div>
+  <p>Uninstalled <code>swiper</code>, which was never imported. Removed the unused <code>freebies</code> export, which pointed at images that are no longer used. <code>next build</code> passes: all 104 pages compile, shared first-load JS is 103 kB, and the home page is 231 kB.</p>
+</div>
+<div class="issue" data-sev="ready">
+  <div class="head"><span class="sev med">Ready</span><h3>Recompress images and remove unused assets (waiting for your OK)</h3></div>
+  <div class="where"><code>scripts/optimize-images.mjs</code></div>
+  <p>The dry run took <b>28.27 MB to 17.45 MB (38% smaller)</b>. That includes moving out 67 files (3.13 MB) that no page, blog post or source file uses: old accommodation shots, figure and timeline images, divider SVGs, popup assets and duplicate room photos. The other JPGs are capped at 2000 px wide and re-encoded with mozjpeg at quality 78; a file is only replaced when that saves at least 5%. The script first backs up the whole of <code>public/</code> to <code>D:\AAA\_backups\</code>, outside the repo.</p>
+  <div class="fix"><b>Run:</b> <code>node scripts/optimize-images.mjs --dry-run --out .optimize-preview</code> to inspect the results, then <code>node scripts/optimize-images.mjs</code> to apply them.</div>
+</div>
+<div class="issue" data-sev="low">
+  <div class="head"><span class="sev low">Low</span><h3>Further savings</h3></div>
+  <p>Remove <code>lenis</code> and replace framer-motion reveals with CSS. This would cut roughly 40–60 kB of JS from every page. Blog images are already loaded from the live WordPress site, so they take no storage in this repo.</p>
+</div>
+
+<footer>
+  Method: <code>agent-browser</code> (Vercel Labs) headless Chrome, at 1440×900 and 390×844, full-page captures after a scroll pass. Automated per-page checks covered overflow, upscaled images, text under 13 px, tap targets and heading order. Asset usage was checked against the rendered HTML of every route and all 82 blog posts. The black "N" badge in screenshots is the Next.js dev indicator and does not appear in production.
+</footer>
+</div>
+<script>
+(function(){
+  var issues=[].slice.call(document.querySelectorAll('.issue'));
+  ['high','med','low'].forEach(function(s){
+    document.getElementById('c-'+s).textContent=issues.filter(function(i){return i.dataset.sev===s}).length;
+  });
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+    var f=c.dataset.f;
+    issues.forEach(function(i){i.classList.toggle('hidden',f!=='all'&&i.dataset.sev!==f)});
+  })});
+})();
+</script>
+</body>
+</html>
