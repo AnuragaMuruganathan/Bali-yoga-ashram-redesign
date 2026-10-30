@@ -70,7 +70,7 @@ export function GalleryMarquee({ images }: { images: Img[] }) {
                     onClick={() => setIndex(real)}
                     tabIndex={i >= row.length ? -1 : 0}
                     aria-hidden={i >= row.length || undefined}
-                    className={cn("relative h-44 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl sm:h-60 lg:h-72", i % 3 === 1 ? "w-56 sm:w-80 lg:w-[26rem]" : "w-40 sm:w-60 lg:w-80")}
+                    className={cn("relative h-44 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl sm:h-60 lg:h-72 short:h-52", i % 3 === 1 ? "w-56 sm:w-80 lg:w-[26rem] short:w-[19rem]" : "w-40 sm:w-60 lg:w-80 short:w-60")}
                     aria-label={`Open image: ${img.alt}`}
                   >
                     <Image src={img.src} alt={img.alt} fill sizes="420px" className="object-cover transition-transform duration-700 hover:scale-105" />

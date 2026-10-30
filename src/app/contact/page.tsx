@@ -22,12 +22,12 @@ export default function ContactPage() {
   ];
   return (
     <>
-      <PageHero title="Let's talk" text={contact.intro} image={{ src: "/images/bali-yoga-ashram-in-indonesia-03.jpg", alt: "Bali Yoga Ashram students" }} crumbs={[{ label: "Contact" }]} />
+      <PageHero title="Let's talk" text={contact.intro} image={{ src: "/images/bali-yoga-ashram-in-indonesia-03.webp", alt: "Bali Yoga Ashram students" }} crumbs={[{ label: "Contact" }]} />
 
       <section className="section-y bg-peach-soft">
         <div className="container-x grid gap-10 lg:grid-cols-12">
-          <Reveal className="space-y-3 lg:col-span-5 lg:pt-10">
-            <h2 className="h-section mb-6">Reach us directly</h2>
+          <Reveal className="space-y-3 lg:col-span-5">
+            <h2 className="h-section mb-6 short:mb-4">Reach us directly</h2>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="petal flex items-center gap-5 bg-[#25d366] p-6 text-white transition-transform hover:-translate-y-1">
               <SocialIcon name="whatsapp" className="size-10" />
               <span>
@@ -64,8 +64,8 @@ export default function ContactPage() {
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="petal-r bg-white p-6 sm:p-10 lg:col-span-7">
-            <h2 className="h-section mb-8">Send an enquiry</h2>
+          <Reveal delay={0.1} className="petal-r bg-white p-6 sm:p-10 lg:col-span-7 short:p-7">
+            <h2 className="h-section mb-8 short:mb-5">Send an enquiry</h2>
             <Suspense>
               <EnquiryForm />
             </Suspense>

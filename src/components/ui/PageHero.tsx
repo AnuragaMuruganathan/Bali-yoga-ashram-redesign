@@ -19,7 +19,7 @@ export function PageHero({
   facts?: { label: string; value: string }[];
 }) {
   return (
-    <section className="relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden bg-navy pt-32 text-white md:min-h-[86svh]">
+    <section className="relative isolate flex min-h-[calc(78svh-var(--chrome-h))] flex-col justify-end overflow-hidden bg-navy pt-12 text-white md:min-h-[calc(100svh-var(--chrome-h))]">
       {/* Tall cover box: on phones the crop needs ~2× the viewport width to stay sharp. */}
       <Image src={image.src} alt={image.alt} fill priority sizes="(max-width:767px) 200vw, 100vw" className="-z-10 object-cover motion-safe:animate-[heroZoom_18s_ease-out_forwards]" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink via-navy-ink/60 to-navy-ink/10" />

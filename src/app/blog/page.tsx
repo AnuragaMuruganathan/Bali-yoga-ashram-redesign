@@ -20,7 +20,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <section className="bg-navy pt-32 pb-10 text-white md:pt-36 md:pb-14">
+      <section className="bg-navy pt-12 pb-10 text-white md:pt-16 md:pb-14">
         <div className="container-x">
           <h1 className="h-display">Journal</h1>
           <p className="lead mt-4 max-w-xl text-white/75">Practice, philosophy and island life, from our teachers.</p>

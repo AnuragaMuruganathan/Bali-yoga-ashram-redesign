@@ -42,7 +42,7 @@ export function StayTabs({ tabs }: { tabs: Tab[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35 }}
-          className="grid h-[28rem] grid-cols-2 grid-rows-3 gap-2 sm:h-[34rem] sm:grid-cols-4 sm:grid-rows-2 sm:gap-3"
+          className="grid h-[28rem] grid-cols-2 grid-rows-3 gap-2 sm:h-[34rem] sm:grid-cols-4 short:h-[25rem] sm:grid-rows-2 sm:gap-3"
         >
           {imgs.map((img, i) => (
             <button

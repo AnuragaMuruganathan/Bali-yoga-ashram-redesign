@@ -57,6 +57,8 @@ export default async function CoursePage({ params }: Params) {
     },
   ];
 
+  const longDay = c.schedule.length > 18;
+
   return (
     <>
       <PageHero
@@ -78,7 +80,7 @@ export default async function CoursePage({ params }: Params) {
       {/* Overview + highlights */}
       <section className="section-y bg-sage">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="self-start lg:sticky lg:top-28 lg:col-span-5">
+          <Reveal className="self-start lg:sticky lg:top-8 lg:col-span-5">
             <h2 className="h-section">{c.style}</h2>
             <p className="lead mt-5 text-ink-muted">{c.intro}</p>
             {c.eligibility && c.eligibility.length > 0 && (
@@ -94,7 +96,7 @@ export default async function CoursePage({ params }: Params) {
           <div className="lg:col-span-7">
             <FeatureGrid items={c.highlights} cols={2} />
             {c.slides[0] && (
-              <div className="petal relative mt-3 aspect-[16/7] overflow-hidden">
+              <div className="petal relative mt-3 aspect-[16/7] overflow-hidden short:aspect-[16/5]">
                 <Image src={c.slides[0].src} alt={c.slides[0].alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
               </div>
             )}
@@ -112,7 +114,7 @@ export default async function CoursePage({ params }: Params) {
                 key={m.title}
                 // A lone last card stretches across the row instead of leaving empty slots.
                 className={cn(
-                  "group rounded-3xl border border-white/12 bg-white/[0.04] p-6 transition-colors hover:bg-white/[0.08] md:p-7",
+                  "group rounded-3xl border border-white/12 bg-white/[0.04] p-5 transition-colors hover:bg-white/[0.08] md:p-6 short:p-5",
                   i === all.length - 1 && all.length % 2 === 1 && "md:col-span-2",
                   i === all.length - 1 && (all.length % 3 === 1 ? "xl:col-span-3" : "xl:col-span-1"),
                 )}
@@ -121,10 +123,10 @@ export default async function CoursePage({ params }: Params) {
                   <h3 className="text-2xl">{m.title}</h3>
                   <span className="text-4xl font-bold text-white/15 transition-colors group-hover:text-saffron">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <ul className="mt-4 space-y-2 text-white/75">
+                <ul className="mt-3 space-y-1.5 text-[0.98rem] leading-snug text-white/75">
                   {m.points.map((p) => (
                     <li key={p} className="flex gap-3">
-                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-saffron" /> {p}
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-saffron" /> {p}
                     </li>
                   ))}
                 </ul>
@@ -144,13 +146,14 @@ export default async function CoursePage({ params }: Params) {
       {/* Day + inclusions */}
       <section className="section-y bg-peach-soft">
         <div className="container-x grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+          {/* A two-part (500 h) day is twice as long: spread it over two columns so the section stays one screen tall. */}
+          <Reveal className={longDay ? "lg:col-span-12" : "lg:col-span-5"}>
             <h2 className="h-section">A day at the ashram</h2>
-            <div className="mt-6 rounded-3xl bg-white p-5 sm:p-7">
-              <Schedule items={c.schedule} />
+            <div className="mt-6 rounded-3xl bg-white p-5 sm:p-7 short:py-4">
+              <Schedule items={c.schedule} className={longDay ? "lg:columns-2 lg:gap-x-12" : undefined} />
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.1} className={longDay ? "lg:col-span-12" : "lg:col-span-7"}>
             <h2 className="h-section">All inclusive</h2>
             <div className="mt-6">
               <IncludedList included={c.included} notIncluded={c.notIncluded} />

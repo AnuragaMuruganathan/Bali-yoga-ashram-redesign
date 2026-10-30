@@ -27,8 +27,8 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="relative z-50 px-2 pt-2 sm:px-3 sm:pt-3">
-      <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 rounded-full border border-white/60 bg-white/80 px-3 py-2 backdrop-blur-md sm:px-5">
+    <header className="relative z-50 bg-cream px-2 py-2 sm:px-3 sm:py-3">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 rounded-full border border-navy/10 bg-white px-3 py-2 shadow-[0_10px_30px_-22px_rgb(7_59_81/.5)] sm:px-5">
         <Link href="/" aria-label={`${site.name} home`} className="flex shrink-0 items-center gap-3">
           <Image src="/assets/img/bali-yoga-ashram-mark.svg" alt="" width={478} height={362} priority className="h-auto w-12 sm:w-14" />
           <span className="text-lg leading-[0.9] font-bold tracking-[0.04em] text-navy uppercase sm:text-xl">

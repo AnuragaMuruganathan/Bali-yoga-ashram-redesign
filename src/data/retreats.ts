@@ -4,10 +4,10 @@
 import type { Faq, Feature, Img, Retreat, ScheduleItem } from "./types";
 
 const retreatSlides: Img[] = [
-  { src: "/images/retreats/slider/yoga-retreat-in-bali-001.jpg", alt: "Yoga retreat in Bali at Bali Yoga Ashram" },
-  { src: "/images/retreats/slider/yoga-retreat-in-bali-002.jpg", alt: "Guests practicing yoga on a Bali retreat" },
-  { src: "/images/retreats/slider/yoga-retreat-in-bali-003.jpg", alt: "Bali yoga retreat session in Ubud" },
-  { src: "/images/retreats/slider/yoga-retreat-in-bali-004.jpg", alt: "Bali Yoga Ashram retreat centre" },
+  { src: "/images/retreats/slider/yoga-retreat-in-bali-001.webp", alt: "Yoga retreat in Bali at Bali Yoga Ashram" },
+  { src: "/images/retreats/slider/yoga-retreat-in-bali-002.webp", alt: "Guests practicing yoga on a Bali retreat" },
+  { src: "/images/retreats/slider/yoga-retreat-in-bali-003.webp", alt: "Bali yoga retreat session in Ubud" },
+  { src: "/images/retreats/slider/yoga-retreat-in-bali-004.webp", alt: "Bali Yoga Ashram retreat centre" },
 ];
 
 const retreatSchedule: ScheduleItem[] = [
@@ -55,24 +55,24 @@ export const retreatPolicy = [
 ];
 
 export const retreatMassages: Img[] = [
-  { src: "/images/body83a8936184162348927c.jpg", alt: "Full body Ayurvedic massage" },
-  { src: "/images/foot15d16dbd636a2c2ddc2c.jpg", alt: "Foot reflexology therapy" },
-  { src: "/images/deep38acce8ccd8bafcb239b.jpg", alt: "Deep tissue massage" },
-  { src: "/assets/img/cream.jpg", alt: "Whole body cream massage" },
+  { src: "/images/body83a8936184162348927c.webp", alt: "Full body Ayurvedic massage" },
+  { src: "/images/foot15d16dbd636a2c2ddc2c.webp", alt: "Foot reflexology therapy" },
+  { src: "/images/deep38acce8ccd8bafcb239b.webp", alt: "Deep tissue massage" },
+  { src: "/assets/img/cream.webp", alt: "Whole body cream massage" },
 ];
 
 export const retreatRoomImages: { type: string; images: Img[] }[] = [
   {
     type: "Private Deluxe Room",
     images: [1, 2, 3].map((n) => ({
-      src: `/images/private-deluxe-room-0${n}.jpg`,
+      src: `/images/private-deluxe-room-0${n}.webp`,
       alt: `Private deluxe room at Bali Yoga Ashram, view ${n}`,
     })),
   },
   {
     type: "Private Villa",
     images: [1, 2, 3].map((n) => ({
-      src: `/images/private-villa-0${n}.jpg`,
+      src: `/images/private-villa-0${n}.webp`,
       alt: `Private villa at Bali Yoga Ashram, view ${n}`,
     })),
   },
@@ -139,7 +139,7 @@ export const retreats: Retreat[] = [
     tagline: "Yoga, meditation, Ayurveda and island excursions in five days.",
     intro:
       "Release stress and rejuvenate body, mind and soul in Ubud. Daily asana, pranayama, meditation and Ayurvedic therapies, plus guided excursions.",
-    card: { src: "/images/5-days-yoga-retreat-in-bali.jpg", alt: "5 day yoga retreat in Bali at Bali Yoga Ashram" },
+    card: { src: "/images/5-days-yoga-retreat-in-bali.webp", alt: "5 day yoga retreat in Bali at Bali Yoga Ashram" },
     hero: retreatSlides[0],
     slides: retreatSlides,
     highlights: retreatHighlights,
@@ -180,8 +180,8 @@ export const retreats: Retreat[] = [
     tagline: "A full week of yoga, detox and self-discovery in Ubud.",
     intro:
       "A week of asana, pranayama, meditation, kriyas and mindfulness. Experienced teachers guide you to de-stress, detox and build self-confidence.",
-    card: { src: "/images/gallery/2025/gallery-016.jpg", alt: "Student in a standing pose beside the pool, facing the rice fields" },
-    hero: { src: "/images/beach-yoga-reatreat-bali-yoga-ashram.jpg", alt: "Partner yoga on the beach during a Bali retreat" },
+    card: { src: "/images/gallery/2025/gallery-016.webp", alt: "Student in a standing pose beside the pool, facing the rice fields" },
+    hero: { src: "/images/beach-yoga-reatreat-bali-yoga-ashram.webp", alt: "Partner yoga on the beach during a Bali retreat" },
     slides: retreatSlides,
     highlights: retreatHighlights,
     itinerary: [
@@ -223,10 +223,10 @@ export const retreats: Retreat[] = [
     tagline: "Foundations of Ayurveda, yoga's sister science.",
     intro:
       "An 8 day course on doshas, body constitution and Ayurvedic nutrition, with hands-on therapy sessions. It fits alongside your YTT schedule.",
-    card: { src: "/images/ayurveda-massage.jpg", alt: "Ayurvedic massage treatment at Bali Yoga Ashram" },
-    hero: { src: "/assets/gallery/gallery--2.jpg", alt: "Garden pool at the Bali Yoga Ashram resort in Ubud" },
+    card: { src: "/images/ayurveda-massage.webp", alt: "Ayurvedic massage treatment at Bali Yoga Ashram" },
+    hero: { src: "/assets/gallery/gallery--2.webp", alt: "Garden pool at the Bali Yoga Ashram resort in Ubud" },
     slides: [
-      { src: "/images/ayurveda-massage.jpg", alt: "Ayurvedic massage at Bali Yoga Ashram" },
+      { src: "/images/ayurveda-massage.webp", alt: "Ayurvedic massage at Bali Yoga Ashram" },
       ...retreatMassages,
     ],
     highlights: [

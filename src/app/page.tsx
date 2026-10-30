@@ -26,12 +26,12 @@ export default function Home() {
   return (
     <>
       {/* ───────── Hero ───────── */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden text-white">
+      <section className="relative isolate flex min-h-[calc(100svh-var(--chrome-h))] flex-col justify-end overflow-hidden text-white">
         <HeroSlider slides={hero.slides} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink via-navy-ink/45 to-navy-ink/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-ink/60 to-transparent" />
 
-        <div className="container-x pt-36 pb-10 md:pb-14">
+        <div className="container-x pt-10 pb-8">
           <Reveal y={40}>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm tracking-[0.12em] uppercase backdrop-blur-md">
               <Star className="size-3.5 fill-apricot text-apricot" aria-hidden /> Yoga Alliance registered · Ubud, Bali
@@ -55,11 +55,11 @@ export default function Home() {
         <div className="border-t border-white/15 bg-navy-ink/35 backdrop-blur-md">
           <dl className="container-x grid grid-cols-2 md:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.label} className={i % 2 ? "border-l border-white/15 py-4 pl-5 md:py-6 md:pl-8" : i ? "py-4 md:border-l md:border-white/15 md:py-6 md:pl-8" : "py-4 md:py-6"}>
-                <dd className="font-display text-3xl font-semibold md:text-5xl">
+              <div key={s.label} className={i % 2 ? "border-l border-white/15 py-4 pl-5 md:py-5 md:pl-8" : i ? "py-4 md:border-l md:border-white/15 md:py-5 md:pl-8" : "py-4 md:py-5"}>
+                <dd className="font-display text-3xl leading-none font-semibold md:text-5xl">
                   <CountUp value={s.value} />
                 </dd>
-                <dt className="text-[0.8125rem] tracking-[0.14em] text-white/65 uppercase md:text-sm">{s.label}</dt>
+                <dt className="mt-2 text-[0.8125rem] tracking-[0.14em] text-white/65 uppercase md:text-sm">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -111,9 +111,9 @@ export default function Home() {
             <Link href="/yoga-teacher-training/200-hour#dates" className="btn btn-outline">Upcoming dates</Link>
           </SectionHeading>
           <RevealGroup className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden" data-lenis-prevent-wheel>
-            {mainCourses.map((c, i) => (
+            {mainCourses.map((c) => (
               <RevealItem key={c.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
-                <CourseCard course={c} priority={i < 2} />
+                <CourseCard course={c} />
               </RevealItem>
             ))}
           </RevealGroup>
@@ -211,7 +211,7 @@ export default function Home() {
           <RevealGroup className="grid gap-3 md:grid-cols-2">
             {homeRetreats.map((r) => (
               <RevealItem key={r.slug}>
-                <Link href={`/yoga-retreats/${r.slug}`} className="group petal relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden p-6 text-white md:aspect-[16/11] md:p-8">
+                <Link href={`/yoga-retreats/${r.slug}`} className="group petal relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden p-6 text-white md:aspect-[16/11] md:p-8 short:aspect-[16/9.5]">
                   <Image src={r.card.src} alt={r.card.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-1000 group-hover:scale-105" />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink/90 via-navy-ink/25 to-transparent" />
                   <div className="flex items-end justify-between gap-4">
@@ -275,7 +275,7 @@ export default function Home() {
       <section className="section-y bg-cream">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
+            <div className="lg:sticky lg:top-8">
               <h2 className="h-section">Good to know</h2>
               <a href={google.href} target="_blank" rel="noopener noreferrer" className="petal mt-6 flex items-center gap-5 bg-navy p-6 text-white transition-transform hover:-translate-y-1">
                 <span className="font-display text-6xl font-bold">{google.rating}</span>
@@ -288,8 +288,8 @@ export default function Home() {
                   <span className="mt-1 block text-white/75">{google.reviews} Google reviews</span>
                 </span>
               </a>
-              <div className="petal-r relative mt-3 hidden aspect-[4/3] overflow-hidden lg:block">
-                <Image src="/images/faq.jpg" alt="Students relaxing between classes at Bali Yoga Ashram" fill sizes="30vw" className="object-cover" />
+              <div className="petal-r relative mt-3 hidden aspect-[4/3] overflow-hidden lg:block short:aspect-[16/8]">
+                <Image src="/images/faq.webp" alt="Students relaxing between classes at Bali Yoga Ashram" fill sizes="30vw" className="object-cover" />
               </div>
               <Link href="/faq" className="btn btn-outline mt-4">View all FAQs</Link>
             </div>
@@ -301,7 +301,7 @@ export default function Home() {
       </section>
 
       {/* ───────── Campus gallery ───────── */}
-      <section className="bg-cream py-14 md:py-20">
+      <section className="section-y bg-cream">
         <div className="container-x">
           <SectionHeading title="Life at the ashram">
             <Link href="/gallery" className="btn btn-outline">Full gallery</Link>
@@ -317,10 +317,10 @@ export default function Home() {
             <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn btn-outline">More on YouTube</a>
           </SectionHeading>
           <div className="grid gap-3 lg:grid-cols-12">
-            <Reveal className="lg:col-span-8">
+            <Reveal className="lg:col-span-8 short:col-span-7">
               <LiteYouTube id={youtubeTestimonials[0]} title="Student testimonial" big className="petal" />
             </Reveal>
-            <RevealGroup className="grid grid-cols-2 gap-3 lg:col-span-4 lg:grid-cols-1 lg:grid-rows-4">
+            <RevealGroup className="grid grid-cols-2 gap-3 lg:col-span-4 lg:grid-cols-1 lg:grid-rows-4 short:col-span-5">
               {youtubeTestimonials.slice(1, 5).map((id, i) => (
                 <RevealItem key={id} className="min-h-0">
                   <LiteYouTube id={id} title={`Student testimonial ${i + 2}`} className="rounded-2xl lg:aspect-auto lg:h-full" />

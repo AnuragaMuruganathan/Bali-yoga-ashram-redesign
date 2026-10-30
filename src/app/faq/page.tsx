@@ -22,11 +22,11 @@ export default function FaqPage() {
   };
   return (
     <>
-      <PageHero title="Questions, answered" text="Everything you need to know before you fly to Bali." image={{ src: "/images/gallery/2025/gallery-011.jpg", alt: "Students in a forward fold during class at Bali Yoga Ashram" }} crumbs={[{ label: "FAQ" }]} />
+      <PageHero title="Questions, answered" text="Everything you need to know before you fly to Bali." image={{ src: "/images/gallery/2025/gallery-011.webp", alt: "Students in a forward fold during class at Bali Yoga Ashram" }} crumbs={[{ label: "FAQ" }]} />
       <section className="section-y bg-cream">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <aside className="lg:col-span-3">
-            <nav aria-label="FAQ topics" className="lg:sticky lg:top-28">
+            <nav aria-label="FAQ topics" className="lg:sticky lg:top-8">
               <ul className="flex flex-wrap gap-2 lg:flex-col">
                 {faqGroups.map((g) => (
                   <li key={g.topic}>
@@ -53,7 +53,7 @@ export default function FaqPage() {
           </div>
         </div>
       </section>
-      <CtaBand image="/images/gallery/2025/gallery-003.jpg" />
+      <CtaBand image="/images/gallery/2025/gallery-003.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

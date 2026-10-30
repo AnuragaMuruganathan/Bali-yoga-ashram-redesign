@@ -38,7 +38,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
             <h2 className="h-section">{isAyurveda ? "Foundations of Ayurveda" : "Rest, reset, return renewed"}</h2>
             <p className="lead mt-5 text-ink-muted">{r.intro}</p>
             {r.slides[2] && (
-              <div className="petal relative mt-8 aspect-[4/3] overflow-hidden">
+              <div className="petal relative mt-8 aspect-[4/3] overflow-hidden short:mt-6 short:aspect-[16/9]">
                 <Image src={r.slides[2].src} alt={r.slides[2].alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
               </div>
             )}
@@ -77,7 +77,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
         <section className="section-y bg-peach-soft">
           <div className="container-x">
             {r.rooms && r.rooms.length > 0 && (
-              <Reveal className="mb-12 grid gap-3 sm:grid-cols-2 lg:w-2/3">
+              <Reveal className="mb-12 grid gap-3 sm:grid-cols-2 lg:w-2/3 short:mb-8">
                 {r.rooms.map((room) => (
                   <div key={room.type} className="petal flex items-end justify-between gap-4 bg-navy p-6 text-white md:p-8">
                     <div>
@@ -112,7 +112,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
                 const price = r.rooms?.find((x) => x.type === room.type)?.price;
                 return (
                   <Reveal key={room.type} delay={i * 0.1} className="overflow-hidden rounded-[2rem] bg-white">
-                    <div className="grid h-72 grid-cols-3 grid-rows-2 gap-1 sm:h-80">
+                    <div className="grid h-64 grid-cols-3 grid-rows-2 gap-1 sm:h-72 short:h-56">
                       {room.images.map((img, n) => (
                         <div key={img.src} className={`relative ${n === 0 ? "col-span-2 row-span-2" : ""}`}>
                           <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, 66vw" className="object-cover" />
@@ -129,7 +129,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
               {retreatMassages.map((m) => (
-                <div key={m.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <div key={m.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[16/9] short:aspect-[16/7]">
                   <Image src={m.src} alt={m.alt} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-ink/80 to-transparent" />
                   <p className="absolute bottom-3 left-4 text-lg font-medium text-white uppercase">{m.alt}</p>
@@ -145,7 +145,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
           {r.schedule.length > 0 && (
             <Reveal className="lg:col-span-5">
               <h2 className="h-section">Daily rhythm</h2>
-              <div className="mt-6 rounded-3xl bg-white p-5 sm:p-7">
+              <div className="mt-6 rounded-3xl bg-white p-5 sm:p-7 short:py-4">
                 <Schedule items={r.schedule} />
               </div>
             </Reveal>
@@ -191,7 +191,7 @@ export function RetreatView({ r, crumbs }: { r: Retreat; crumbs: { label: string
         </div>
       </section>
 
-      <CtaBand title={`Reserve your place on the ${r.name}`} image={isAyurveda ? "/assets/gallery/gallery--10.jpg" : "/assets/gallery/gallery--8.jpg"} />
+      <CtaBand title={`Reserve your place on the ${r.name}`} image={isAyurveda ? "/assets/gallery/gallery-10.webp" : "/assets/gallery/gallery--8.webp"} />
     </>
   );
 }

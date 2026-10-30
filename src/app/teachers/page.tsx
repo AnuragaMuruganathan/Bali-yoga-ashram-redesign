@@ -16,7 +16,7 @@ export default function TeachersPage() {
       <PageHero
         title="Our teachers"
         text="Experienced yogis from Rishikesh and around the world, guiding every class with care."
-        image={{ src: "/images/gallery/2025/gallery-015.jpg", alt: "Teacher adjusting a student's pose during class at Bali Yoga Ashram" }}
+        image={{ src: "/images/gallery/2025/gallery-015.webp", alt: "Teacher adjusting a student's pose during class at Bali Yoga Ashram" }}
         crumbs={[{ label: "About", href: "/about" }, { label: "Teachers" }]}
       />
       <section className="section-y bg-peach-soft">
@@ -25,7 +25,7 @@ export default function TeachersPage() {
           <TeacherGrid teachers={teachers} />
         </div>
       </section>
-      <CtaBand title="Learn from teachers who live their practice" image="/images/gallery/2025/gallery-012.jpg" />
+      <CtaBand title="Learn from teachers who live their practice" image="/images/gallery/2025/gallery-012.webp" />
     </>
   );
 }

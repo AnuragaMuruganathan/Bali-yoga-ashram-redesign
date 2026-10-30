@@ -33,7 +33,7 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <>
-      <section className="bg-navy pt-32 pb-12 text-white md:pt-40">
+      <section className="bg-navy pt-12 pb-12 text-white md:pt-16">
         <div className="container-x max-w-5xl">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm tracking-[0.12em] text-white/70 uppercase hover:text-white">
             <ArrowLeft className="size-4" aria-hidden /> Journal
@@ -46,7 +46,7 @@ export default async function PostPage({ params }: Params) {
         <div className="bg-gradient-to-b from-navy from-50% to-cream to-50%">
           <div className="container-x max-w-5xl">
             <div className="petal relative aspect-[16/9] overflow-hidden">
-              <Image src={p.image} alt="" fill priority sizes="(min-width:1024px) 64rem, 100vw" className="object-cover" />
+              <Image src={p.imageLarge ?? p.image} alt="" fill priority sizes="(min-width:1024px) 64rem, 100vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -57,9 +57,11 @@ export default async function PostPage({ params }: Params) {
       <section className="section-y bg-sage">
         <div className="container-x">
           <h2 className="h-section mb-8">Train with us in Bali</h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden" data-lenis-prevent-wheel>
             {courses.filter((c) => c.slug !== "200-hour-yin-vinyasa").map((c) => (
-              <CourseCard key={c.slug} course={c} />
+              <div key={c.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
+                <CourseCard course={c} />
+              </div>
             ))}
           </div>
         </div>

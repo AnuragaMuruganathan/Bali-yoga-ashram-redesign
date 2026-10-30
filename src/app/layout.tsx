@@ -56,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <TopBar />
         <Header />
-        <main id="main" className="-mt-[calc(var(--header-h)+0.75rem)]">
+        <main id="main">
           {children}
         </main>
         <Footer />

@@ -54,10 +54,10 @@ export default function AboutPage() {
         <dl className="container-x grid grid-cols-2 md:grid-cols-4">
           {stats.map((s, i) => (
             <div key={s.label} className={`py-10 ${i ? "md:border-l md:border-white/15 md:pl-8" : ""} ${i % 2 ? "border-l border-white/15 pl-5" : ""}`}>
-              <dd className="font-display text-5xl font-semibold text-apricot md:text-6xl">
+              <dd className="font-display text-5xl leading-none font-semibold text-apricot md:text-6xl">
                 <CountUp value={s.value} />
               </dd>
-              <dt className="mt-1 text-sm tracking-[0.14em] text-white/70 uppercase">{s.label}</dt>
+              <dt className="mt-2 text-sm tracking-[0.14em] text-white/70 uppercase">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -68,7 +68,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-5">
             <h2 className="h-section">What we offer</h2>
             {d && (
-              <div className="petal relative mt-8 aspect-[4/3] overflow-hidden">
+              <div className="petal relative mt-8 aspect-[4/3] overflow-hidden short:mt-6 short:aspect-[16/10]">
                 <Image src={d.src} alt={d.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
               </div>
             )}
@@ -77,7 +77,7 @@ export default function AboutPage() {
             <FeatureGrid items={about.values} cols={2} />
             <div className="mt-3 grid grid-cols-2 gap-3">
               {[e, f].filter(Boolean).map((img) => (
-                <div key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+                <div key={img.src} className="relative aspect-[4/3] overflow-hidden rounded-3xl short:aspect-[16/8]">
                   <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
                 </div>
               ))}
@@ -95,7 +95,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand image="/images/gallery/2025/gallery-017.jpg" />
+      <CtaBand image="/images/gallery/2025/gallery-017.webp" />
     </>
   );
 }

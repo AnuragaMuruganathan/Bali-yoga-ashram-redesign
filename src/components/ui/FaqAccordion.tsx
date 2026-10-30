@@ -23,7 +23,7 @@ export function FaqAccordion({ items, tone = "dark", defaultOpen = 0 }: { items:
                 aria-controls={`${base}-p${i}`}
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className={cn("flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors", light ? "text-white hover:text-apricot" : "text-navy hover:text-saffron-deep")}
+                className={cn("flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-colors short:py-3.5", light ? "text-white hover:text-apricot" : "text-navy hover:text-saffron-deep")}
               >
                 {f.q}
                 <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300", isOpen ? "rotate-45 bg-saffron text-white" : light ? "bg-white/10" : "bg-navy/6")}>
@@ -43,7 +43,7 @@ export function FaqAccordion({ items, tone = "dark", defaultOpen = 0 }: { items:
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className={cn("max-w-3xl pr-14 pb-5", light ? "text-white/75" : "text-ink-muted")}>{f.a}</p>
+                  <p className={cn("max-w-3xl pr-14 pb-5 short:pb-4", light ? "text-white/75" : "text-ink-muted")}>{f.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -6,27 +6,27 @@ export const hero = {
   subtitle: "Yoga Alliance certified 100, 200, 300 and 500 hour courses in Ubud.",
   slides: [
     {
-      src: "/images/bali-yoga-ashram-a-teacher-training-school.jpg",
+      src: "/images/bali-yoga-ashram-a-teacher-training-school.webp",
       alt: "Bali Yoga Ashram yoga teacher training school in Ubud, Bali",
     },
     {
-      src: "/images/bali-yoga-ashram-in-indonesia-01.jpg",
+      src: "/images/bali-yoga-ashram-in-indonesia-01.webp",
       alt: "Students practicing yoga at Bali Yoga Ashram teacher training",
     },
     {
-      src: "/images/beach-yoga-reatreat-bali-yoga-ashram.jpg",
+      src: "/images/beach-yoga-reatreat-bali-yoga-ashram.webp",
       alt: "Beach yoga session with Bali Yoga Ashram students",
     },
     {
-      src: "/images/bali-yoga-ashram-in-indonesia-0-1.jpg",
+      src: "/images/bali-yoga-ashram-in-indonesia-0-1.webp",
       alt: "Outdoor yoga class at Bali Yoga Ashram",
     },
     {
-      src: "/images/bali-yoga-ashram-in-indonesia-02.jpg",
+      src: "/images/bali-yoga-ashram-in-indonesia-02.webp",
       alt: "Morning Ashtanga practice during yoga instructor training in Bali",
     },
     {
-      src: "/images/bali-yoga-ashram-in-indonesia-03.jpg",
+      src: "/images/bali-yoga-ashram-in-indonesia-03.webp",
       alt: "Group yoga class in the teacher certification program in Bali",
     },
   ] as Img[],
@@ -45,11 +45,11 @@ export const intro = {
   ],
   images: [
     {
-      src: "/images/yoga-teacher-training-course-in-bali-12.jpg",
+      src: "/images/yoga-teacher-training-course-in-bali-12.webp",
       alt: "Students at Bali Yoga Ashram yoga teacher training course",
     },
     {
-      src: "/images/bali-yoga-ashram-in-indonesia-01.jpg",
+      src: "/images/bali-yoga-ashram-in-indonesia-01.webp",
       alt: "Yoga practice session at Bali Yoga Ashram in Ubud",
     },
   ] as Img[],
@@ -59,37 +59,37 @@ export const activities: (Img & { title: string; text: string })[] = [
   {
     title: "Sound Healing",
     text: "Singing bowls and gongs create vibrations that calm the mind and reduce stress.",
-    src: "/images/sound-healing.jpg",
+    src: "/images/sound-healing.webp",
     alt: "Sound healing session with singing bowls at Bali Yoga Ashram",
   },
   {
     title: "Acro Yoga",
     text: "A playful partner practice blending acrobatics and yoga to build strength, balance and trust.",
-    src: "/images/acro-yoga.jpg",
+    src: "/images/acro-yoga.webp",
     alt: "Acro yoga partner practice at yoga teacher training in Bali",
   },
   {
     title: "Kirtan",
     text: "Joyful music and chanting that uplifts the spirit and quiets the mind.",
-    src: "/images/kirtan.jpg",
+    src: "/images/kirtan.webp",
     alt: "Kirtan chanting session at Bali Yoga Ashram in Ubud",
   },
   {
     title: "Nature Walk",
     text: "A peaceful guided walk through natural surroundings that refreshes the senses.",
-    src: "/images/nature-walk.jpg",
+    src: "/images/nature-walk.webp",
     alt: "Nature walk through rice fields near Bali Yoga Ashram",
   },
   {
     title: "Yin Yoga",
     text: "Slow, deep stretches targeting joints and fascia for flexibility and inner calm.",
-    src: "/images/courses/yin-vinyasa-flow/what-is-yin-yoga-course.jpg",
+    src: "/images/courses/yin-vinyasa-flow/what-is-yin-yoga-course.webp",
     alt: "Student resting in a supported Yin yoga pose with bolster and blocks",
   },
   {
     title: "Waterfall Visit",
     text: "Enjoy flowing water, fresh air and the peaceful energy of a Bali waterfall.",
-    src: "/images/waterfall-excursion-in-bali.jpg",
+    src: "/images/waterfall-excursion-in-bali.webp",
     alt: "Yoga students on a waterfall excursion in Bali",
   },
 ];
@@ -109,11 +109,11 @@ export const combo = {
   text: "A unique multi-style course: Vinyasa builds strength, Yin releases tension and deepens flexibility, every day.",
   images: [
     {
-      src: "/images/200-hour-yin-and-vinyasa-flow-course-in-bali-02.jpg",
+      src: "/images/200-hour-yin-and-vinyasa-flow-course-in-bali-02.webp",
       alt: "200 hour Yin Yoga and Vinyasa Flow teacher training in Bali",
     },
     {
-      src: "/images/200-hour-yin-and-vinyasa-flow-course-in-bali-01.jpg",
+      src: "/images/200-hour-yin-and-vinyasa-flow-course-in-bali-01.webp",
       alt: "Yin and Vinyasa combo course students at Bali Yoga Ashram",
     },
   ] as Img[],
@@ -169,49 +169,49 @@ export const accommodation = {
   rooms: [
     {
       title: "Accommodation block",
-      src: "/images/home/accommodation/accommodation-01.jpg",
+      src: "/images/home/accommodation/accommodation-01.webp",
       alt: "Two-storey accommodation block in the gardens of Bali Yoga Ashram",
     },
     {
       title: "Private Standard Room",
-      src: "/images/home/accommodation/private-room-01.jpg",
+      src: "/images/home/accommodation/private-room-01.webp",
       alt: "Private standard room at Bali Yoga Ashram in Ubud",
     },
     {
       title: "Private Standard Room",
-      src: "/images/home/accommodation/shared-room-01.jpg",
+      src: "/images/home/accommodation/shared-room-01.webp",
       alt: "Private standard room interior at Bali Yoga Ashram",
     },
     {
       title: "Private Villa",
-      src: "/images/home/accommodation/shared-room-02.jpg",
+      src: "/images/home/accommodation/shared-room-02.webp",
       alt: "Private villa interior at Bali Yoga Ashram",
     },
     {
       title: "Private Deluxe Room",
-      src: "/images/home/accommodation/private-room-04.jpg",
+      src: "/images/home/accommodation/private-room-04.webp",
       alt: "Private deluxe room at Bali Yoga Ashram",
     },
     {
       title: "Private Villa",
-      src: "/images/home/accommodation/swimming-pool-01.jpg",
+      src: "/images/home/accommodation/swimming-pool-01.webp",
       alt: "Private villa with swimming pool at Bali Yoga Ashram",
     },
   ] as (Img & { title: string })[],
   facilities: [
-    { src: "/images/gallery/home/7-washroom.jpg", alt: "Attached bathroom in student accommodation" },
-    { src: "/images/gallery/home/8-washroom-1.jpg", alt: "Clean, modern washroom at Bali Yoga Ashram" },
-    { src: "/images/gallery/home/9-washroom-2.jpg", alt: "Bathroom with hot and cold water" },
-    { src: "/images/gallery/home/10-washroom-3.jpg", alt: "Student bathroom facilities" },
-    { src: "/images/gallery/home/11-yoga-hall.jpg", alt: "Yoga hall facing the rice paddies in Ubud" },
-    { src: "/images/gallery/home/11-yoga-hall-1.jpg", alt: "Bamboo yoga shala facing the forest" },
-    { src: "/images/gallery/home/12-dinning-area.jpg", alt: "Dining area serving vegan and organic meals" },
-    { src: "/images/gallery/home/13-surroundings.jpg", alt: "Lush green surroundings of Bali Yoga Ashram" },
-    { src: "/images/gallery/home/14-surroundings.jpg", alt: "Rice paddy views near the ashram" },
-    { src: "/images/gallery/home/15-surroundings.jpg", alt: "Natural landscape around Bali Yoga Ashram" },
-    { src: "/images/gallery/home/16-surroundings.jpg", alt: "Tropical nature around the ashram" },
-    { src: "/images/gallery/home/17-surroundings.jpg", alt: "Peaceful greenery around the yoga school" },
-    { src: "/images/home/accommodation/swimming-pool-01.jpg", alt: "Swimming pool at Bali Yoga Ashram" },
+    { src: "/images/gallery/home/7-washroom.webp", alt: "Attached bathroom in student accommodation" },
+    { src: "/images/gallery/home/8-washroom-1.webp", alt: "Clean, modern washroom at Bali Yoga Ashram" },
+    { src: "/images/gallery/home/9-washroom-2.webp", alt: "Bathroom with hot and cold water" },
+    { src: "/images/gallery/home/10-washroom-3.webp", alt: "Student bathroom facilities" },
+    { src: "/images/gallery/home/11-yoga-hall.webp", alt: "Yoga hall facing the rice paddies in Ubud" },
+    { src: "/images/gallery/home/11-yoga-hall-1.webp", alt: "Bamboo yoga shala facing the forest" },
+    { src: "/images/gallery/home/12-dinning-area.webp", alt: "Dining area serving vegan and organic meals" },
+    { src: "/images/gallery/home/13-surroundings.webp", alt: "Lush green surroundings of Bali Yoga Ashram" },
+    { src: "/images/gallery/home/14-surroundings.webp", alt: "Rice paddy views near the ashram" },
+    { src: "/images/gallery/home/15-surroundings.webp", alt: "Natural landscape around Bali Yoga Ashram" },
+    { src: "/images/gallery/home/16-surroundings.webp", alt: "Tropical nature around the ashram" },
+    { src: "/images/gallery/home/17-surroundings.webp", alt: "Peaceful greenery around the yoga school" },
+    { src: "/images/home/accommodation/swimming-pool-01.webp", alt: "Swimming pool at Bali Yoga Ashram" },
   ] as Img[],
 };
 
@@ -219,16 +219,16 @@ export const food = {
   title: "Yogic Food",
   text: "Nutritious vegan and gluten-free meals, based on Ayurveda, to support flexibility, stamina and awareness.",
   images: [
-    { src: "/images/slideshow/food/food-bali-001.jpg", alt: "Healthy vegan yoga meal at Bali Yoga Ashram" },
-    { src: "/images/slideshow/food/food-bali-002.jpg", alt: "Nutritious vegetarian food at yoga teacher training" },
-    { src: "/images/slideshow/food/food-bali-003.jpg", alt: "Organic gluten-free meal in the dining hall" },
-    { src: "/images/slideshow/food/food-bali-004.jpg", alt: "Yogic breakfast at Bali Yoga Ashram" },
-    { src: "/images/slideshow/food/food-bali-005.jpg", alt: "Fresh vegan lunch at Bali Yoga Ashram" },
-    { src: "/images/slideshow/food/food-bali-006.jpg", alt: "Balinese organic food for yoga students" },
-    { src: "/images/slideshow/food/food-bali-007.jpg", alt: "Wholesome vegetarian dinner in Ubud" },
-    { src: "/images/slideshow/food/food-bali-008.jpg", alt: "Sattvic food platter at the yoga school" },
-    { src: "/images/slideshow/food/food-bali-009.jpg", alt: "Daily healthy meals included in training" },
-    { src: "/images/slideshow/food/food-bali-010.jpg", alt: "Gluten-free vegan meal options" },
+    { src: "/images/slideshow/food/food-bali-001.webp", alt: "Healthy vegan yoga meal at Bali Yoga Ashram" },
+    { src: "/images/slideshow/food/food-bali-002.webp", alt: "Nutritious vegetarian food at yoga teacher training" },
+    { src: "/images/slideshow/food/food-bali-003.webp", alt: "Organic gluten-free meal in the dining hall" },
+    { src: "/images/slideshow/food/food-bali-004.webp", alt: "Yogic breakfast at Bali Yoga Ashram" },
+    { src: "/images/slideshow/food/food-bali-005.webp", alt: "Fresh vegan lunch at Bali Yoga Ashram" },
+    { src: "/images/slideshow/food/food-bali-006.webp", alt: "Balinese organic food for yoga students" },
+    { src: "/images/slideshow/food/food-bali-007.webp", alt: "Wholesome vegetarian dinner in Ubud" },
+    { src: "/images/slideshow/food/food-bali-008.webp", alt: "Sattvic food platter at the yoga school" },
+    { src: "/images/slideshow/food/food-bali-009.webp", alt: "Daily healthy meals included in training" },
+    { src: "/images/slideshow/food/food-bali-010.webp", alt: "Gluten-free vegan meal options" },
   ] as Img[],
 };
 
@@ -257,7 +257,7 @@ const campusAlts = [
 ];
 
 export const campusGallery: Img[] = campusAlts.map((alt, i) => ({
-  src: `/images/yoga-school/bali-yoga-school-${String(i + 1).padStart(3, "0")}.jpg`,
+  src: `/images/yoga-school/bali-yoga-school-${String(i + 1).padStart(3, "0")}.webp`,
   alt,
 }));
 

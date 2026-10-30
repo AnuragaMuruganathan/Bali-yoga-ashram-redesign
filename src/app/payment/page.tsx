@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function PaymentPage() {
   return (
     <>
-      <PageHero title="Reserve your seat" text="Pay a small deposit online to hold your place, then settle the balance when you arrive in Bali." image={{ src: "/images/bali-yoga-ashram-in-indonesia-0-1.jpg", alt: "Students at Bali Yoga Ashram" }} crumbs={[{ label: "Payment" }]} />
+      <PageHero title="Reserve your seat" text="Pay a small deposit online to hold your place, then settle the balance when you arrive in Bali." image={{ src: "/images/bali-yoga-ashram-in-indonesia-0-1.webp", alt: "Students at Bali Yoga Ashram" }} crumbs={[{ label: "Payment" }]} />
 
       <section className="section-y bg-cream">
         <div className="container-x grid gap-3 lg:grid-cols-12">
@@ -75,7 +75,7 @@ export default function PaymentPage() {
           </Reveal>
         </div>
       </section>
-      <CtaBand image="/images/gallery/2025/gallery-002.jpg" />
+      <CtaBand image="/images/gallery/2025/gallery-002.webp" />
     </>
   );
 }

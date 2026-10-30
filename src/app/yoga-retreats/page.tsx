@@ -20,7 +20,7 @@ const href = (slug: string) => (slug === "ayurveda" ? "/ayurveda-course" : `/yog
 export default function RetreatsPage() {
   return (
     <>
-      <PageHero title={retreatsOverview.title} text={retreatsOverview.intro} image={{ src: "/images/gallery/g-015.jpg", alt: "Pool and jacuzzi overlooking the rice fields at Bali Yoga Ashram" }} crumbs={[{ label: "Retreats" }]}>
+      <PageHero title={retreatsOverview.title} text={retreatsOverview.intro} image={{ src: "/images/gallery/g-015.webp", alt: "Pool and jacuzzi overlooking the rice fields at Bali Yoga Ashram" }} crumbs={[{ label: "Retreats" }]}>
         <a href="#retreats" className="btn btn-primary">Choose a retreat</a>
       </PageHero>
 
@@ -72,7 +72,7 @@ export default function RetreatsPage() {
         </div>
       </section>
 
-      <CtaBand title="Give yourself a week in paradise" image="/images/gallery/2025/gallery-013.jpg" />
+      <CtaBand title="Give yourself a week in paradise" image="/images/gallery/2025/gallery-013.webp" />
     </>
   );
 }

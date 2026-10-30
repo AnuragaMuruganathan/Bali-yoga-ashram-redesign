@@ -42,3 +42,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# local image backups (originals before optimisation)
+/_backups

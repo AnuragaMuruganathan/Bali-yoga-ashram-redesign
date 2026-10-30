@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export function CtaBand({
   title = "Your journey to teaching starts in Bali",
   text = "Limited seats in every batch. Reserve yours today.",
-  image = "/images/bali-yoga-ashram-in-indonesia-01.jpg",
+  image = "/images/bali-yoga-ashram-in-indonesia-01.webp",
 }: {
   title?: string;
   text?: string;

@@ -21,13 +21,9 @@ const legacy: Record<string, string> = {
 
 const nextConfig: NextConfig = {
   images: {
-    // WebP only: AVIF would double the stored/billed transformations on Vercel for a small size gain.
-    formats: ["image/webp"],
-    // Fewer widths = fewer cached variants per image.
-    deviceSizes: [640, 828, 1080, 1440, 1920],
-    imageSizes: [64, 128, 256, 384],
-    qualities: [75],
-    minimumCacheTTL: 60 * 60 * 24 * 31,
+    // Serve image files as they are, without Vercel Image Optimization (no transformation quota used).
+    // Local photos are pre-sized WebP (scripts/convert-images.mjs); blog covers use WordPress's own resized copies (src/lib/wp.ts).
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "i3.ytimg.com" },
       { protocol: "https", hostname: "i.ytimg.com" },
